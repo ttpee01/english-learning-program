@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Grammar checker{% endblock %}
+{% block content %}
+<h1>Grammar checker</h1>
+<p class="hint">Type one or more English sentences. You will see the correct version and why.</p>
+
+<form method="post" action="{{ url_for('grammar') }}" class="grammar-form">
+  <textarea name="text" rows="4" maxlength="1000" placeholder="Example: Yesterday I go to the market and buy many fruits." required>{{ text }}</textarea>
+  {% if ai_available %}
+    <label class="ai-toggle"><input type="checkbox" name="use_ai" checked> Use AI check (smarter, needs internet)</label>
+  {% endif %}
+  <button type="submit" class="button">Check</button>
+</form>
+
+{% if result %}
+<section class="result">
+  {% if result.is_correct %}
+    <div class="ok">
+      <h2>Looks good! 🎉</h2>
+      {% if result.source == 'rules' %}
+        <p>I didn't find any common mistakes. (The basic checker only knows common mistakes, so it may miss some.)</p>
+      {% endif %}
+    </div>
+  {% else %}
+    <h2>Corrected</h2>
+    <p class="corrected">
+      {{ result.corrected }}
+      <button type="button" class="speak small" data-say="{{ result.corrected }}" title="Listen">🔊</button>
+    </p>
+    <p class="original">You wrote: <span>{{ result.original }}</span></p>
+
+    <h2>Why?</h2>
+    <ul class="corrections">
+      {% for c in result.corrections %}
+        <li>
+          <p class="change"><del>{{ c.before }}</del> → <ins>{{ c.after }}</ins> <span class="rule">{{ c.title }}</span></p>
+          <p>🇬🇧 {{ c.explanation_en }}</p>
+          <p class="thai">🇹🇭 {{ c.explanation_th }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if result.natural and result.natural != result.corrected %}
+    <h2>How a native speaker might say it</h2>
+    <p class="natural">{{ result.natural }}
+      <button type="button" class="speak small" data-say="{{ result.natural }}" title="Listen">🔊</button>
+    </p>
+  {% endif %}
+  <p class="source">Checked by: {{ 'AI (Claude)' if result.source == 'ai' else 'basic rules' }}</p>
+</section>
+{% endif %}
+{% endblock %}

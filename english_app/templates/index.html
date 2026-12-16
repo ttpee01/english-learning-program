@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Hello! Ready to practice? 👋</h1>
+  <p>Learn 5 new words every day, test yourself with a quick quiz, and check your sentences.</p>
+</section>
+
+<section class="grid three">
+  <a class="tile" href="{{ url_for('vocabulary') }}">
+    <span class="tile-icon">📚</span>
+    <strong>Today's words</strong>
+    <span>{{ words | map(attribute='word') | join(', ') }}</span>
+  </a>
+  <a class="tile" href="{{ url_for('quiz') }}">
+    <span class="tile-icon">✅</span>
+    <strong>Daily quiz</strong>
+    <span>5 quick questions about today's words</span>
+  </a>
+  <a class="tile" href="{{ url_for('grammar') }}">
+    <span class="tile-icon">✍️</span>
+    <strong>Grammar checker</strong>
+    <span>Type a sentence and learn from your mistakes</span>
+  </a>
+</section>
+{% endblock %}

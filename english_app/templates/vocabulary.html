@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Words for {{ day.isoformat() }}{% endblock %}
+{% block content %}
+<h1>Words for {{ day.strftime('%A, %d %B %Y') }}</h1>
+<p class="hint">Say each word and sentence out loud. Try to guess the meaning before you open it.</p>
+
+<section class="grid cards">
+  {% for w in words %}
+    {% include "_word_card.html" %}
+  {% endfor %}
+</section>
+
+<p class="actions">
+  <a class="button" href="{{ url_for('quiz', day=day.isoformat()) }}">Take the quiz →</a>
+</p>
+{% endblock %}
