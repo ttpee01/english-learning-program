@@ -1,0 +1,15 @@
+<article class="card">
+  <div class="card-head">
+    <h3>{{ w.word }}</h3>
+    <button type="button" class="speak" data-say="{{ w.word }}" title="Listen">🔊</button>
+  </div>
+  <p class="pos">{{ w.pos }}</p>
+  <details>
+    <summary>Show Thai meaning</summary>
+    <p class="thai">{{ w.thai }}</p>
+  </details>
+  <p class="example">
+    “{{ w.example }}”
+    <button type="button" class="speak small" data-say="{{ w.example }}" title="Listen to the sentence">🔊</button>
+  </p>
+</article>

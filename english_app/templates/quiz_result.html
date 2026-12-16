@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Quiz result{% endblock %}
+{% block content %}
+<h1>Your score: {{ result.score }} / {{ result.total }}</h1>
+<p class="score-message">
+  {% if result.percent == 100 %}Perfect! Excellent work! 🎉
+  {% elif result.percent >= 60 %}Good job! Review the words you missed. 👍
+  {% else %}Keep practicing. You'll get better every day! 💪{% endif %}
+</p>
+
+<ol class="results">
+  {% for d in result.details %}
+    <li class="{{ 'right' if d.correct else 'wrong' }}">
+      <p><strong>{{ d.question.prompt }}</strong></p>
+      <p>Your answer: {{ d.chosen }} {{ '✅' if d.correct else '❌' }}</p>
+      {% if not d.correct %}<p>Correct answer: <strong>{{ d.question.answer }}</strong></p>{% endif %}
+      <p class="example">{{ d.question.word.word }} = {{ d.question.word.thai }} · “{{ d.question.word.example }}”</p>
+    </li>
+  {% endfor %}
+</ol>
+
+<p class="actions">
+  <a class="button" href="{{ url_for('quiz', day=day.isoformat()) }}">Try again</a>
+  <a class="button secondary" href="{{ url_for('vocabulary', day=day.isoformat()) }}">Review the words</a>
+</p>
+{% endblock %}

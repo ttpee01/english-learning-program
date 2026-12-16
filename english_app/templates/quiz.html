@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Quiz{% endblock %}
+{% block content %}
+<h1>Daily quiz</h1>
+<p class="hint">Choose the best answer for each question.</p>
+
+<form method="post" action="{{ url_for('quiz') }}" class="quiz">
+  <input type="hidden" name="day" value="{{ day.isoformat() }}">
+  {% for q in questions %}
+    {% set qi = loop.index0 %}
+    <fieldset class="question">
+      <legend>
+        <span class="qnum">{{ loop.index }}.</span>
+        {% if q.kind == 'blank' %}Fill in the blank:{% endif %}
+        {{ q.prompt }}
+      </legend>
+      {% for choice in q.choices %}
+        <label class="choice">
+          <input type="radio" name="q{{ qi }}" value="{{ choice }}" required>
+          {{ choice }}
+        </label>
+      {% endfor %}
+    </fieldset>
+  {% endfor %}
+  <button type="submit" class="button">Check my answers</button>
+</form>
+{% endblock %}
